@@ -74,10 +74,10 @@ With the user's provided restart files, it is important to know what are the req
 remap option.
 
 ```
-   Lale/Landice/Saltwater (any of the file is optional): 
+   Lale/Landice/Saltwater (any of the files is optional): 
       seaice_internal_rst  saltwater_internal_rst  landice_internal_rst  
       lake_internal_rst    roue_internal_rst       openwater_internal_rst
-   Upper Air: 
+   Upper Air (any of the files is optional): 
       fvcore_internal_rst         moist_internal_rst   agcm_import_rst
       agcm_internal_rst          carma_internal_rst    achem_internal_rst
       geoschemchem_internal_rst  gmichem_internal_rst  gocart_internal_rst
