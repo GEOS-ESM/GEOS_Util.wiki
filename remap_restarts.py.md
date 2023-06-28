@@ -46,13 +46,13 @@ For faster turn around, it might be preferable to run the script in an interacti
 
 Assume that the executables mentioned in the previous section are available, 
 to run the tool, the user needs to make sure that the necessary Python packages are available.
-The user can either source `g5_modules` file:
+The user can either source `g5_modules` file ("adjacent" to `remap_restarts.py` file):
 
 ```
     source g5_modules
 ```
 
-or load a Python 3 distribution module, for instance: 
+or load a Python 3.9 (or newer) distribution module, for instance: 
 
 ```
     module load python/GEOSpyD/Min4.11.0_py3.9
