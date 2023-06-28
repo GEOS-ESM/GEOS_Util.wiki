@@ -18,8 +18,8 @@ and supporting utility files:
 - `remap_analysis.py` -- Regrid analysis restarts by using `remap_params.yaml` as input.
 - `remap_utils.py` -- Contains utility functions.
 
-The user needs to focus on `remap_restarts.py` that is runs from the command line.
-It is important to note that internally, the tool creates two YAML files `raw_answer.yaml` and `remap_params.yaml`. The first one capture the user's provided options and the second one contains the set of parameters needed to perform the remapping operations.
+The user needs to focus on `remap_restarts.py` that is run from the command line.
+It is important to note that internally, the tool creates two YAML files `raw_answer.yaml` and `remap_params.yaml`. The first one captures the user's provided options and the second one contains the set of parameters needed to perform the remapping operations.
 
 ## Running `remap_restarts.py`
 
@@ -58,14 +58,16 @@ or load a Python 3 distribution module, for instance:
     module load python/GEOSpyD/Min4.11.0_py3.9
 ```
 
+It is preferable to use the `g5_modules` option because compilers might also be needed.
+
 ### Stage input data
 
 Two options are available.
 
-1. Use the MERRA-2 Dataset: This is the default configuration of the tool. 
+1. __Use the MERRA-2 Dataset__: This is the default configuration of the tool. 
 The user does not need to do anything to stage MERRA-2 data, but `remap_restarts.py` must be called from a head node. 
 
-2. User provided restarts: To prepare for the remapping, you should copy the upper air restarts, surface restarts and analysis restarts into a directory. You will then point the script to these inputs. You will also need to know the date and time for these restarts as well.
+2. __User provided restarts__: To prepare for the remapping, you should copy the upper air restarts, surface restarts and analysis restarts into a directory. You will then point the script to these inputs. You will also need to know the date and time for these restarts as well.
 
 #### Expected restart files
 
@@ -77,6 +79,7 @@ remap option.
    Lale/Landice/Saltwater (any of the files is optional): 
       seaice_internal_rst  saltwater_internal_rst  landice_internal_rst  
       lake_internal_rst    roue_internal_rst       openwater_internal_rst
+
    Upper Air (any of the files is optional): 
       fvcore_internal_rst         moist_internal_rst   agcm_import_rst
       agcm_internal_rst          carma_internal_rst    achem_internal_rst
