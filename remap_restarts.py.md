@@ -70,10 +70,10 @@ an idea on its available options. Issue the command to have the ussage informati
 
 The tool has two main run configurations:
 
-1. [__Using the MERRA-2 Dataset__](remap_restart_default_config.md): This is the default configuration of the tool. 
+1. [__Using the MERRA-2 Dataset__](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restart_default_config): This is the default configuration of the tool. 
 The user does not need to do anything to stage MERRA-2 data, but `remap_restarts.py` must be called from a head node. 
 
-2. [__User provided restarts__](remap_restart_user_provided_data.md): To prepare for the remapping, the users need to copy the restart files (the upper air, surface and analysis) into a directory, and edit the remap configuration file. 
+2. [__User provided restarts__](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restart_user_provided_data): To prepare for the remapping, the users need to copy the restart files (the upper air, surface and analysis) into a directory, and edit the remap configuration file. 
 
 
 There is a third option where users can remap individual groups of restart files by `running remap_upper.py`, `remap_lake_landice_saltwater.py`, `remap_analysis.py` and `remap_catchANDcn.py`. Those scripts use config file `remap_params.yaml`. Typically, the user inputs, from the command line, a flattened yaml file such as:
