@@ -2,7 +2,7 @@
 
 There are two main options in running the `remap_restart.py` tool:
 
-1. Using the MERRA-2 datasets: the tool automatically uses existing MERRA-2 data files to create restart files at a date and resolution specified by the user.
+1. Using the MERRA-2 datasets: the tool automatically utilizes existing MERRA-2 data files to create restart files at a date and resolution specified by the user.
 2. Using user's provided data: the tool relies on the user's data to create the new restart files.
 
 In this document, we focus on the second option.
@@ -15,22 +15,24 @@ remap option.
 
 ```
    Catchment
-       catch_intenal_rst
+      catch_intenal_rst
    
    Lake/Landice/Saltwater (any of the files is optional): 
-      seaice_internal_rst  saltwater_internal_rst  landice_internal_rst  
-      lake_internal_rst    roue_internal_rst       openwater_internal_rst
+      seaice_internal_rst        saltwater_internal_rst  landice_internal_rst  
+      lake_internal_rst          roue_internal_rst       openwater_internal_rst
       
    Upper Air (any of the files is optional): 
-      fvcore_internal_rst         moist_internal_rst   agcm_import_rst
-      agcm_internal_rst          carma_internal_rst    achem_internal_rst
-      geoschemchem_internal_rst  gmichem_internal_rst  gocart_internal_rst
-      hemco_internal_rst         mam_internal_rst      matrix_internal_rst
-      stratchem_internal_rst     pchem_internal_rst    tr_internal_rst
-      ss_internal_rst            du_internal_rst       cabr_internal_rst
-      cabc_internal_rst          caoc_internal_rst     ni_internal_rst
+      fvcore_internal_rst        moist_internal_rst      agcm_import_rst
+      agcm_internal_rst          carma_internal_rst      achem_internal_rst
+      geoschemchem_internal_rst  gmichem_internal_rst    gocart_internal_rst
+      hemco_internal_rst         mam_internal_rst        matrix_internal_rst
+      stratchem_internal_rst     pchem_internal_rst      tr_internal_rst
+      ss_internal_rst            du_internal_rst         cabr_internal_rst
+      cabc_internal_rst          caoc_internal_rst       ni_internal_rst
       su_internal_rst
 ```
+
+You need to create a folder (will be referred to `rst_dir` in the `remap_params.yaml` file) where you need to move the restart files to want to remap.
 
 
 ## Understanding the `remap_params.yaml` file
@@ -82,7 +84,8 @@ output:
     aqua: true
     lcv: true
 ```
-Let us explain the key component of the above settings:
+
+Let us explain the key components of the above settings:
 - We want to remap restart files from the `C48` grid (input) into the `C90` grid (output).
 - In the `input: shared:` subsection:
     - `MERRA-2` needs to be set to `false`
@@ -92,7 +95,14 @@ Let us explain the key component of the above settings:
     - `bcs_dir` is the directory containing existing boundary condition files for the target grid.
     - `out_dir` is the directory where the newly created restart files will be moved into.
 
-    Now we can try to explain which settings are needed for a specific remap configuration.
+For `bcs_dir` in both the `input: shared:` and `output: shared:` subsections, we recommend starting with the reference directory:
+
+     /discover/nobackup/projects/gmao/share/gmao_ops/fvInput/g5gcm/bcs/Icarus-NLv3/Icarus-NLv3_Reynolds/
+
+where you have folders for each of the available horizontal grids (`c12`, `c24`, `c48`, `c90`, `c180`, `c360`, `c720`, `c768`, `c1000`, `c1152`, and `c1440`).
+
+
+Now we can try to explain which settings are needed for a specific remap configuration.
 
 ### Catchment
 To exercise the Catchment option, we need to have at least `remap_catc: true` in the `output: surface:` subsection, and the setting of the variable `catch_model` in the `input: surface:` subsection.
@@ -109,8 +119,16 @@ Ther should be an `output: analysis:` subsection that comtains logical (`true` o
 - `*ana_satb*`
 - `*.trak.GDA.rst*`
 
-
 ### Upper Air
 To remap any upper air related file, the users need to set `remap: true` in the `output: air:` subsection.
+
+## Running the script
+
+Use an existing config file, `my_config.yaml`, to remap
+```
+   ./remap_restarts.py -c my_config.yaml 
+```
+
+Here `my_config.yaml` is an edited version of the file `remap_params.yaml` as decribed in a previous section.
 
     
