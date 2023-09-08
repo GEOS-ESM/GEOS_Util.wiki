@@ -1,15 +1,12 @@
-# Remap Restart: Default Configuration
+# Remap Restart: MERRA-2
 
-The use of the __MERRA-2__ dataset is the default configuration of the remap tool. 
-Users do not need to do anything to stage MERRA-2 data, but `remap_restarts.py` must be called from a head node. 
+The use of the __MERRA-2__ dataset as input restarts is an option of the remap tool. When it is chosen, 
+users do not need to do anything to stage MERRA-2 data, but `remap_restarts.py` must be called from a head node. All the necessary data files are copied and converted to NetCDF files and made available to the users seamlessly. 
 
 
+## Expected restart files and conversion to NetCDF format
 
-## Expected restart files
-
-When the MERRA-2 default configuration is used, all the necessary data files are made available to the users and the remapping of restart files is done seamlessly. 
-With the user's provided restart files, it is important to know what are the required restart files for each
-remap option.
+If the user's provided restart files, it is important to know what are the required restart files for each remap option.
 
 ```
    Lale/Landice/Saltwater (any of the files is optional): 
@@ -40,75 +37,38 @@ This will present an interface where users will be prompted to answer questions 
 * Vertical resolution
 * Type of ocean used (data, MOM5, MOM6)
 
-In most cases, beyond the requested horizontal resolution, the defaults presented by the tool are a good place to start. Here are the questions that are asked:
+In most cases, beyond the requested horizontal resolution, the defaults presented by the tool are a good place to start. Below are the questions that are asked. Depending on the answers, the subsequent questions may vary. For example, if users choose Development as bc_version, then more detailed choices will pop up.
 
 ```
-    Would you like to remap archived MERRA-2 restarts? (y/N)
-
-    From what restart date/time would you like to remap? (must be 10 digits: yyyymmddhh) 
-
-    Enter the directory for new restarts:
-
-    Enter new atmospheric grid:
-         C12   C180  C1000
-         C24   C360  C1440
-         C48   C500  C2880
-         C90   C720  C5760
-
-   Enter new atmospheric levels: (71 72 91 127 132 137 144 181) 72
-
-   Select ocean model for new restarts: (Use arrow keys)
-        » data
-          MOM5
-          MOM6
-   Select new ocean grid: (Use arrow keys)
-          360X180
-          1440X720
-          2880X1440
-        » CS
-
-   Enter GCM or DAS tag for new restarts: INL
-
-   Select bcs base for new restarts: (Use arrow keys)
-       » discover_ops
-         discover_lt
-         discover_couple
-         other
-
-   Would you like to remap upper air? (Y/n)
-
-   Would you like to remap surface? (Y/n)
-
-   Regrid bkg files? (y/N)
-
-   Write lcv? (y/N)
-
-   What is value of Wemin? 26
-
-   What is value of Wemout? 13
-
-   What is value of zoom [1-8]? 2
-
-   Enter new restarts expid:
-
-   qos? debug
-
-   account? k3002
-
-   constraint? (Use arrow keys)
-      » sky
-        cas
+    ? Would you like to remap archived MERRA-2 restarts?
+    ? From what restart date would you like to remap? (must be 8 digits: yyyymmdd, hour=21z)
+    ? Enter the output directory for new restarts:
+    ? Select ocean model for new restarts:
+    ? Select data ocean grid for new restarts:
+    ? Enter new atmospheric levels: (71 72 91 127 132 137 144 181)
+    ? Select BC version for new restarts:
+    ? Would you like to remap upper air?
+    ? Would you like to remap surface?
+    ? Remap bkg files?
+    ? Write lcv? 
+    ? What is value of wemin (minimum snow water equivalent parameter) for new surface restarts?
+    ? What is value of zoom (parameter of radius search, smaller value means larger radius) for surface inputs [1-8]?
+    ? Enter new restarts expid (prefix of the output restart names):
+    ? Would you like to add labels (bc_versions,resolutions) to restarts' names? No
+    ? qos? If the resolution is c1440 or higher, enter allnccs
+    ? account? 
 ```
 
 The dialogue process ends with a summary of the settings (displayed on the screen) and the question:
 
 ```
-   Above is the YAML config file, would you like to continue? (Y/n)
+   ? Above is the YAML config file, would you like to continue? (Y/n)
+   ? Submit the jobs now ?
 ```
 
-The file `remap_params.yaml` is then created and the remap process autimatically begins.
+Submit or not, the files `remap_params.yaml` and `remap_restarts.CMD are created in the output directory. Users can remap restarts with the command line or yaml file later on.
 
-**When the MERRA-2 option is selected, it is important to note that only restart files at 21z can be created. This means that the 10-digit date/time should end with the number 21 (hh).**
+**When the MERRA-2 option is selected, it is important to note that only restart files at 21z can be created. This means that the 8-digit date/time is allowed.
 
 
 
