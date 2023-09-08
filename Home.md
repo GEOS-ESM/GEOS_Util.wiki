@@ -1,1 +1,1 @@
-Welcome to the GEOS_Util wiki!
+1. Welcome to the GEOS_Util wiki!
