@@ -20,7 +20,7 @@ and supporting utility files:
 - `remap_command.py` -- Convert command line arguments to answers of questionary.
 
 The user needs to focus on `remap_restarts.py` that is run from the command line.
-It is important to note that internally, the tool creates two files `remap_restarts.CMD` and `remap_params.yaml`. The first one contains the thorough command line. The second one contains the set of parameters. The two are equivalent.
+It is important to note that internally, the tool creates two files `remap_restarts.CMD` and `remap_params.yaml` in the output directory. The first one contains the thorough command line. The second one contains the set of parameters. The two are equivalent for when remapping in the two ways.
 
 
 ## Generate the necessary executable
@@ -70,11 +70,17 @@ an idea on its available options. Issue the command to have the usage informatio
    ./remap_restarts.py command_line -h
 ```
 
-In general, 
-
+In general, there are four ways to run the script:
+```
 `./remap_restarts.py`  would ask questions and remap the restarts. 
-`./remap_restarts.py config_file -c xxxx.yaml` would use the yaml file and remap the restarts
-`./remap_restarts.py command_line xx xx ` would remap the restarts directly. The specific arguments can be found by the help `./remap_restarts.py command_line -h`. Also users can see the command in `remap_restarts.CMD` in the output directory after answering questions. 
+
+`./remap_restarts.py config_file -c xxxx.yaml` would use the yaml file and remap the restarts.
+
+`./remap_restarts.py command_line xx xx ` would remap the restarts directly. Users can reference the command arguments in `remap_restarts.CMD` generated in the output directory by the first way of running the script.
+
+Users can remap individual groups of restart files by running `remap_upper.py`, `remap_lake_landice_saltwater.py`, `remap_analysis.py` and `remap_catchANDcn.py`. By default, those scripts use config file `remap_params.yaml`. This way is not recommended but can be effective for debugging.
+
+``` 
  
 The tool has two main run configurations:
 
@@ -84,8 +90,6 @@ The user does not need to do anything to stage MERRA-2 data, but `remap_restarts
 2. [__User provided restarts__](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restart_user_provided_data): To prepare for the remapping, the users need to copy the restart files (the upper air, surface and analysis) into a directory, and edit the remap configuration file. 
 
 
-There is a third option where users can remap individual groups of restart files by `running remap_upper.py`, `remap_lake_landice_saltwater.py`, `remap_analysis.py` and `remap_catchANDcn.py`. By default, those scripts use config file `remap_params.yaml`.
 
-The tool will then converts the command line parameters into a new `remap_params.yaml` file that will remap the specific components of interest. 
-To properly use this option, we recommend that you contact the SI Team.
+
 
