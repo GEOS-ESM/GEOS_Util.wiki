@@ -70,17 +70,17 @@ an idea on its available options. Issue the command to have the usage informatio
    ./remap_restarts.py command_line -h
 ```
 
-In general, there are four ways to run the script:
+In general, there are three ways to run the script:
 ```
-`./remap_restarts.py`  would ask questions and remap the restarts. 
+"./remap_restarts.py"  asks questions and remaps the restarts. 
 
-`./remap_restarts.py config_file -c xxxx.yaml` would use the yaml file and remap the restarts.
+"./remap_restarts.py config_file -c xxxx.yaml" uses the yaml file and remaps the restarts.
 
-`./remap_restarts.py command_line xx xx ` would remap the restarts directly. Users can reference the command arguments in `remap_restarts.CMD` generated in the output directory by the first way of running the script.
+"./remap_restarts.py command_line xx xx " remaps the restarts directly.
 
-Users can remap individual groups of restart files by running `remap_upper.py`, `remap_lake_landice_saltwater.py`, `remap_analysis.py` and `remap_catchANDcn.py`. By default, those scripts use config file `remap_params.yaml`. This way is not recommended but can be effective for debugging.
+```
+Users can reference the command line arguments in `remap_restarts.CMD` generated in the output directory by the first way of running the script. Also users can remap individual groups of restart files by running `remap_upper.py`, `remap_lake_landice_saltwater.py`, `remap_analysis.py` and `remap_catchANDcn.py`. By default, those scripts use config file `remap_params.yaml`. 
 
-``` 
  
 The tool has two main run configurations:
 
