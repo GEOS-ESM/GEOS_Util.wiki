@@ -57,7 +57,7 @@ Each of these scripts reads its configuration inputs from `remap_params.yaml`.  
 `remap_restarts.py` must know the model boundary conditions (BCs) associated with the input and new restart files.  The script uses BCs in the revised layout (directory structure and file naming convention) introduced in late 2023.  Recent and commonly used older versions of the BCs are provided in the revised layout in the following locations:
 ```
 NCCS: /discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles/
-NAS:  /nobackup/gmao_SIteam/ModelData/bcs_shared/fvInput/ExtData/esm/tiles
+NAS:  /nobackup/gmao_SIteam/ModelData/bcs_shared/fvInput/ExtData/esm/tiles/
 ```
 For more information on BCs, see [GEOSgcm_GridComp Wiki]( https://github.com/GEOS-ESM/GEOSgcm_GridComp/wiki).
 
