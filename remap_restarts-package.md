@@ -12,7 +12,7 @@ To run `remap_restarts.py`, load the necessary modules (incl. python3) as follow
 ```
 
 ### Step 2: Run remap_restarts.py
-`remap_restarts.py` can be run in three different ways:
+`remap_restarts.py` can be run in four different ways:
 1. Use the interactive questionnaire (recommended):
 ```
       ./remap_restarts.py
@@ -27,6 +27,11 @@ The questionnaire concludes with the option to submit the remapping job.  It als
 3. Use command line arguments:
 ```
       ./remap_restarts.py command_line -ymdh 2004041421 ...
+```
+
+4. Use land_only option to remap Catchment[CN] restart only:
+```
+      ./remap_restarts.py land_only
 ```
 
 ### Help commands:
