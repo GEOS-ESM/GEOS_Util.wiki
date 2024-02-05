@@ -19,20 +19,20 @@ To run `remap_restarts.py`, load the necessary modules (incl. python3) as follow
 ```
 The questionnaire concludes with the option to submit the remapping job.  It also creates a yaml configuration file (`remap_params.yaml`) and a matching command line argument string (`remap_restarts.CMD`), which can be edited manually and used in the other two ways of running `remap_restarts.py`.
 
-2. Use an existing yaml configuration file:
-```
-      ./remap_restarts.py config_file -c my_config.yaml
-```
-
-3. Use command line arguments:
+2. Use command line arguments:
 ```
       ./remap_restarts.py command_line -ymdh 2004041421 ...
 ```
 
-4. Use land_only option to remap Catchment[CN] restart only:
+3. Use land_only option to remap Catchment[CN] restart only:
 ```
       ./remap_restarts.py land_only
 ```
+4. Use an existing yaml configuration file:
+```
+      ./remap_restarts.py config_file -c my_config.yaml
+```
+The yaml file is the interface to the regrid_restarts.py. The command line option and questionnaire option eventually generate the yaml file that feeds to the program. Users should use the questionnaire option to get the updated yaml file because the yaml file may not be backward compatible. 
 
 ### Help commands:
 ```
@@ -81,6 +81,7 @@ The test script automatically compares the output against the archived baseline 
       ./remap_restarts.py config_file -c c180Toc360.yaml
 ``` 
 (Note: The string '$NOBACKUP' in the sample file `c180Toc360.yaml` should be replaced manually with the user's desired output path.)
+
 
 ## Appendix:
 
