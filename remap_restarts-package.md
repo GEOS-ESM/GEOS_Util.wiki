@@ -12,27 +12,33 @@ To run `remap_restarts.py`, load the necessary modules (incl. python3) as follow
 ```
 
 ### Step 2: Run remap_restarts.py
+
 `remap_restarts.py` can be run in four different ways:
+
 1. Use the interactive questionnaire (recommended):
+```           
+./remap_restarts.py
 ```
-      ./remap_restarts.py
-```
-The questionnaire concludes with the option to submit the remapping job.  It also creates a yaml configuration file (`remap_params.yaml`) and a matching command line argument string (`remap_restarts.CMD`), which can be edited manually and used in the other two ways of running `remap_restarts.py`.
+The questionnaire concludes with the option to submit the remapping job. It also creates a yaml configuration file (`remap_params.yaml`) and a matching command line argument string (`remap_restarts.CMD`), which can be edited manually and used in the next two run options.
 
-2. Use command line arguments:
-```
-      ./remap_restarts.py command_line -ymdh 2004041421 ...
-```
-
-3. Use land_only option to remap Catchment[CN] restart only:
-```
-      ./remap_restarts.py land_only
-```
-4. Use an existing yaml configuration file:
+2. Use an existing yaml config file*:
 ```
       ./remap_restarts.py config_file -c my_config.yaml
 ```
-The yaml file is the interface to the regrid_restarts.py. The command line option and questionnaire option eventually generate the yaml file that feeds to the program. Users should use the questionnaire option to get the updated yaml file because the yaml file may not be backward compatible. 
+
+3. Use command line arguments*:
+```
+      ./remap_restarts.py command_line -ymdh 2004041421 ...
+``` 
+
+4. For GEOSldas: Remap land (catch[cn]) restart only; global domain only; ens0000 only:
+```
+      ./remap_restarts.py land_only
+```
+
+*NOTE: The yaml and command-line interfaces may not backward compatible across releases.  If existing yaml files or command-line strings do not work, use the questionnaire option to generate updated versions. 
+
+
 
 ### Help commands:
 ```
