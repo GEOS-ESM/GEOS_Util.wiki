@@ -139,7 +139,7 @@ Like `regrid.pl`, `remap_restarts.py` does not properly remap the [bkg.eta] atmo
 
 
 ### Sample questionnaire for the default MERRA-2 option
-When the MERRA-2 default configuration is used, all the necessary data files are made available to the users and the remapping of restart files is done seamlessly.
+When the MERRA-2 default configuration is used (first option in __Step 2__), all the necessary data files are made available to the users and the remapping of restart files is done seamlessly.
 Running:
 ```
    ./remap_restarts.py
