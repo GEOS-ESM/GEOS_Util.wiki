@@ -36,7 +36,7 @@ The questionnaire concludes with the option to submit the remapping job. It also
       ./remap_restarts.py land_only
 ```
 
-*NOTE: The yaml and command-line interfaces may not backward compatible across releases.  If existing yaml files or command-line strings do not work, use the questionnaire option to generate updated versions. 
+*NOTE: The yaml and command-line interfaces may not be backward compatible across releases.  If existing yaml files or command-line strings do not work, use the questionnaire option to generate updated versions. 
 
 
 
@@ -136,3 +136,128 @@ The test script automatically compares the output against the archived baseline 
 `remap_restarts.py` remaps whichever of the above restart files are present in the input restart directory.  
 
 Like `regrid.pl`, `remap_restarts.py` does not properly remap the [bkg.eta] atmospheric analysis files to the new ADAS grid.  Rather, the remapping provides [bkg.eta] files on some grid.  Because the ADAS can ingest [bkg.eta] files on any grid, the usual practice is to run one throw-away ADAS cycle to get the correct [bkg.eta] files.
+
+
+### Sample questionnaire for the default MERRA-2 option
+When the MERRA-2 default configuration is used, all the necessary data files are made available to the users and the remapping of restart files is done seamlessly.
+Running:
+```
+   ./remap_restarts.py
+```
+presents an interface where users are prompted to answer questions about the the input restarts and output restarts.
+Most users will only need to focus on:
+
+* the restart date (YYYYMMDDHH)
+* The output directory for the new restart files
+* Horizontal resolution
+* Vertical resolution
+* Type of ocean used (data, MOM5, MOM6)
+
+In most cases, beyond the requested horizontal resolution, the defaults presented by the tool are a good place to start. Here are the questions that are asked:
+
+```
+? Remap archived MERRA-2 restarts? (NCCS/Discover only; elsewhere, select 'N' and complete full config; requires nc4 restarts.
+
+? Enter restart date:  (Must be 10 digits: yyyymmddhh; hour = 03, 09, 15, or 21 [z].)
+
+? Enter output directory for new restarts:
+
+? Remap to a stretched cubed-sphere grid? (y/N)
+
+? Enter atmospheric grid for new restarts:
+
+  C12   C180    C1440
+  C24   C360    C2880
+  C48   C720    C5760
+  C90   C1000
+
+? Select ocean model for new restarts:
+  (Use arrow keys)
+  » data
+    MOM5
+    MOM6
+
+? Select data ocean grid/resolution for new restarts:
+  (Use arrow keys)
+    360x180   (Reynolds)
+    1440x720  (MERRA-2)
+    2880x1440 (OSTIA)
+  » CS  (same as atmosphere OSTIA cubed-sphere grid)
+
+? Enter number of atmospheric levels for new restarts: (71 72 91 127 132 137 144 181)
+  72
+
+? Select boundary conditions (BCs) version for new restarts:
+
+
+ BCs version      | ADAS tags            | GCM tags typically used with BCs version
+ -----------------|----------------------|-----------------------------------------
+ GM4: Ganymed-4_0 | 5_12_2 ... 5_16_5    | Ganymed-4_0      ... Heracles-5_4_p3
+ ICA: Icarus      | 5_17_0 ... 5_24_0_p1 | Icarus, Jason    ... 10.18
+ NL3: Icarus-NLv3 | 5_25_1 ... present   | Icarus_NL, 10.19 ... present
+ ----------------------------------------------------------------------------------
+ Other: Additional choices used in model or DAS development.
+
+
+  (Use arrow keys)
+ » NL3
+   ICA
+   GM4
+   Other
+
+? Select BCs base directory for new restarts:
+ (Use arrow keys)
+ » NCCS/Discover : /discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles
+   NAS           : /nobackup/gmao_SIteam/ModelData/bcs_shared/fvInput/ExtData/esm/tiles
+   Custom
+
+? Remap upper air restarts? (Y/n)
+
+? Remap agcm_import_rst (a.k.a. IAU) file needed for REPLAY runs?
+                        (NOTE: Preferred method is to regenerate IAU file,
+                               but IF requested, remapping will be performed.) (y/N)
+
+? Remap surface restarts? (Y/n)
+
+? Remap bkg files?  (Required by ADAS but not mapped onto ADAS grid; run one ADAS cycle to spin up.)  (y/N)
+
+? Write lcv file?  (Required by ADAS.) (y/N)
+
+? Enter value of WEMIN (min. snow water equivalent parameter) to be used in simulation with new restarts.
+ 26
+
+? Enter value of zoom parameter for surface restarts [1-8]?  (Search radius, smaller value means larger radius.)
+ 2
+
+? Enter experiment ID for new restarts:  (Added as prefix to new restart file names; can leave blank.)
+
+? Add labels for BCs version and atm/ocean resolutions to restart file names? (y/N)
+
+? SLURM quality-of-service (qos)?  (If on NCCS and atm resolution is c1440 or higher, enter allnccs.)  debug
+
+? SLURM account?
+```
+
+The dialogue process continues with a summary of the settings
+(displayed on the screen) and the question:
+
+```
+? Above is the YAML config file, would you like to continue? (Y/n)
+```
+
+Finally, users are asked if they want submit the job:
+
+```
+? Submit the jobs now ? (Y/n)
+```
+If the answer is yes, the reamp process automatically begins.
+
+__When the MERRA-2 option is selected, it is important to note that only restart files at 21z can be created. This means that the 10-digit date/time should end with the number 21 (hh).__
+
+
+### Sample `remap_restarts.CMD` file
+The `remap_restarts.CMD` below was generated by answering the above questionnaire:
+
+```
+remap_restarts.py command_line  -merra2  -ymdh    2015050521 -grout C90 -levsout 72 -newid TEST -ocnmdlin data -ocnmdlout data -oceanin 1440x720 -oceanout 1440x720 -bcvin GM4 -bcvout ICA -rst_dir FULL_PATH_TO_WHERE_TO_STORE_NEW_FILES/merra2_tmp_2015050521 -out_dir FULL_PATH_TO_WHERE_TO_STORE_NEW_FILES -in_bc_base /discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles -out_bc_base /discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles -catch_model catch -zoom 2 -in_wemin 26 -out_wemin 26 -nolcv  -rs 3 -account k3002 -qos  debug -partition  compute
+```
