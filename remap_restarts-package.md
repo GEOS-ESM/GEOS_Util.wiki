@@ -250,7 +250,7 @@ Finally, users are asked if they want submit the job:
 ```
 ? Submit the jobs now ? (Y/n)
 ```
-If the answer is yes, the reamp process automatically begins.
+If the answer is yes, the remap process automatically begins.
 
 __When the MERRA-2 option is selected, it is important to note that only restart files at 21z can be created. This means that the 10-digit date/time should end with the number 21 (hh).__
 
