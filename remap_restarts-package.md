@@ -252,7 +252,7 @@ Finally, users are asked if they want submit the job:
 ```
 If the answer is yes, the remap process automatically begins.
 
-__When the MERRA-2 option is selected, it is important to note that only restart files at 21z can be created. This means that the 10-digit date/time should end with the number 21 (hh).__
+__When the MERRA-2 option is selected, it is important to note that only restart files at 03z, 09z, 15z and 21z can be created. This means that the 10-digit date/time should end with the numbers `03`, `09`, `15`, `21` (hh).__
 
 
 ### Sample `remap_restarts.CMD` file
