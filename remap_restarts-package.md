@@ -187,7 +187,7 @@ In most cases, beyond the requested horizontal resolution, the defaults presente
 ? Enter number of atmospheric levels for new restarts: (71 72 91 127 132 137 144 181)
   72
 
-? Select boundary conditions (BCs) version for new restarts:
+? Select boundary conditions (BCs) version for input restarts:
 
 
  BCs version      | ADAS tags            | GCM tags typically used with BCs version
