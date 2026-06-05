@@ -46,7 +46,7 @@ The stats.py script calculates stats (RMS, ACORR, etc.) for input forecast, anal
 
 ### Input
 
-The input files should be netcdf and should have a time coordinate named “time” or “valid_time”. Each forecast initialization date should have its own file or files, depending on whether the files ore multi- or single-lead. Single-lead files have a time coordinate of length 1, while multi-lead files have a time coordinate of longer length. There should be a single analysis file for each datetime to be analyzed. 
+The input files should be netcdf and should have a time coordinate named “time” or “valid_time”. Each forecast initialization date should have its own file or files, depending on whether the files ore multi- or single-lead. Single-lead files have a time coordinate of length 1, while multi-lead files have a time coordinate of longer length. There can be a single analysis file for each datetime to be analyzed, or analysis files containing multiple timesteps. 
 
 Climatology files should contain monthly data, with one for each analysis time (00z, 06z, etc) stats will be computed for. The climatology files must have a time dimension of length 12. For each analysis time, stats.py will calculate a simple distance-weighted climatology. For example, the climatology for June 25 12z would be the sum of 68.85% June and 31.15% July (as it is 9.5 days from the center of June, but 23 days from the center of July). 
 
@@ -176,7 +176,7 @@ When interpreting stats, it is important to keep in mind window (or region) size
 
 ### Calculated variables
 
-The stats.py script allows for calculated variables, that is, variables that are not output by a given source but can be calculated from other available variables. Three are currently supported. First, 2-meter dewpoint (D2m) can be calculated from 2-meter specific humidity (Q2m) and surface pressure (PS) using metpy. Second, LOGAOD can be calculated from aerosol optical depth as log(AOD+0.01). Third, PM2.5 can be calculated as the sum of SSSMASS25, DUSMASS25, BCSMASS, OCSMASS, SO4SMASS, NISMASS25, and NH4SMASS.
+The stats.py script allows for calculated variables, that is, variables that are not output by a given source but can be calculated from other available variables. Using metpy, 2-meter dewpoint (D2m) can be calculated from 2-meter specific humidity (Q2m) and surface pressure (PS), or Q2m can be calculate from D2m and PS. For aerosols, LOGAOD can be calculated from aerosol optical depth as log(AOD+0.01). Third, PM2.5 can be calculated as the sum of SSSMASS25, DUSMASS25, BCSMASS, OCSMASS, SO4SMASS, NISMASS25, and NH4SMASS.
 
 ## How to run stats.py
 
