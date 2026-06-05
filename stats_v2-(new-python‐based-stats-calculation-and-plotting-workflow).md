@@ -1,6 +1,6 @@
 ### How to produce forecast stats and plots using stats.py and plots_corcmp.py/plots_syscmp.py ###
 
-updated 6-Jun-2026
+updated 5-Jun-2026
 
 [📄 Click here to download the original PDF version of this guide](https://github.com/user-attachments/files/28651638/stats_readme.pdf)
 
