@@ -2,7 +2,7 @@
 
 updated 18-Jun-2026
 
-[📄 Click here to download the original PDF version of this guide](https://github.com/user-attachments/files/29020800/stats_readme.pdf)
+[📄 Click here to download the original PDF version of this guide](https://github.com/user-attachments/files/29112428/stats_readme.pdf)
 
 ### Table of Contents
 
