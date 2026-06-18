@@ -1,6 +1,6 @@
 ### How to produce forecast stats and plots using stats.py and plots_corcmp.py/plots_syscmp.py ###
 
-updated 16-Jun-2026
+updated 18-Jun-2026
 
 [📄 Click here to download the original PDF version of this guide](https://github.com/user-attachments/files/29020800/stats_readme.pdf)
 
@@ -390,7 +390,7 @@ output:
 The directory name suffix provides a unique name for the plots output directory. For example, if the suffix parameter is “FP_FPP”, the output directory will be “plots_FP_FPP”. The option to choose to make plots for corcmp, syscmp, or both is only used by plots.run, not plots_corcmp.py or plots_syscmp.py.
 
 experiment stats files:  
-Regional stats files are required for corcmp plots and global stats files for syscmp plots. These should be specified using their full paths. The control experiment is “exp0”, and up to “exp9” is supported. Optionally, experiment forecast names can be overridden for plot legends (by default, the names in the stats files are used).
+Regional stats files are required for corcmp plots and global stats files for syscmp plots. These should be specified using their full paths. The control experiment is “exp0”, and up to “exp9” is supported. Optionally, experiment forecast names can be overridden for plot legends (by default, the names in the stats files are used). Also, since corcmp zonal comparison plots only compare two models, additional requested comparison pairs can be listed. For example, with 3 experiments (exp0, exp1, and exp2), by default, zonal comparison plots would be made for exp0 vs. exp1 and exp0 vs. exp2, and it might be desirable to add [1, 2] (exp1 vs. exp2) to additional_pairs.
 
 plotting selections:  
 As with stats.py, levels, variables, and regions should all be specified as comma-separated lists in brackets. Order within the list does not matter. Variables are separated by collections: default [H, Q, U, V, T, P, and PS], slices [2m and 10m variables], and aerosols. Default variables are separated by 2D and 3D. Regions are only required when making corcmp plots.
